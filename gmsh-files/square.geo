@@ -55,7 +55,7 @@ Physical Curve("Neuman")   = {4};
 // Mesh options
 //---------------------------------------------------------------
 Mesh.ElementOrder = 1; // 1 = linear elements; 2 = quadratic
-Mesh.Algorithm = 8;     // mesh generation algorithm (8 = Delaunay)
+Mesh.Algorithm = 6;     // mesh generation algorithm (6 = Delaunay)
 Mesh.CharacteristicLengthMax = ms; // uniform mesh sizing
 Mesh.CharacteristicLengthMin = ms;
 Mesh.Optimize = 1; // run optimization to improve element quality
