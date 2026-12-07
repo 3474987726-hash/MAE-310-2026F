@@ -7,7 +7,7 @@ exact_x = @(x,y) cos(x)*sin(y);
 exact_y = @(x,y) sin(x)*cos(y);
 g_data  = @(x,y) exact(x,y);
 
-h_data = @(x,y) -1.0 * kappa * exact_x(x,y);
+h_data = @(x,y) -exact_x(x,y);
 f = @(x,y) 2*sin(x)*sin(y);
 
 mesh = read_gmsh_mesh('../../gmsh-files/square.m');
@@ -23,7 +23,7 @@ n_np = size(x_coor,1);
 dir_nodes = unique(mesh.edge_dirichlet)';
 free_nodes = setdiff(1:n_np, dir_nodes);
 
-n_eq = size(free_nodes,1);
+n_eq = length(free_nodes);
 
 % quadrature rule
 n_int = 3;
