@@ -2,13 +2,13 @@ clear all; clc;
 
 kappa = 1.0; % material parameter
 
-exact   = @(x,y) sin(x)*sin(y);
-exact_x = @(x,y) cos(x)*sin(y);
-exact_y = @(x,y) sin(x)*cos(y);
+exact   = @(x,y) sin(4*pi*x)*sin(y);
+exact_x = @(x,y) 4*pi*cos(4*pi*x)*sin(y);
+exact_y = @(x,y) sin(4*pi*x)*cos(y);
 g_data  = @(x,y) exact(x,y);
 
 h_data = @(x,y) -exact_x(x,y);
-f = @(x,y) 2*sin(x)*sin(y);
+f = @(x,y) (16*pi*pi+1)*sin(4*pi*x)*sin(y);
 
 mesh = read_gmsh_mesh('../../gmsh-files/square.m');
 
@@ -122,7 +122,7 @@ for ee = 1 : n_el_h
         detJ = sqrt(dx_ds * dx_ds + dy_ds * dy_ds);
 
         for aa = 1 : n_en_h
-            PP = LM(ee,aa);
+            PP = ID(IEN_h(ee,aa));
             if PP > 0
                 F(PP) = F(PP) + ww(ll) * detJ *...
                     PolyShape(1, aa, ss(ll), 0) * h_data(x_l, y_l);
